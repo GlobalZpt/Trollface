@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página com Redirecionamento</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background-image: url('sua-foto.jpg'); /* Nome da sua foto aqui */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        
+        .contador {
+            color: transparent;
+            font-size: 0;
+            visibility: hidden;
+        }
+    </style>
+</head>
+<body>
+    <div class="contador" id="contador">Redirecionando em <span id="tempo">1</span> segundos...</div>
+
+    <script>
+        let tempo = 1;
+        const contador = document.getElementById('contador');
+        const tempoSpan = document.getElementById('tempo');
+        
+        const intervalo = setInterval(() => {
+            tempo--;
+            tempoSpan.textContent = tempo;
+            
+            if (tempo <= 0) {
+                clearInterval(intervalo);
+                window.location.href = 'https://www.instagram.com/devggmods/';
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
